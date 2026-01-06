@@ -1,190 +1,237 @@
-﻿using System.Collections.Generic; // สำหรับการใช้ List
-using System.Linq; // สำหรับการสุ่มที่ไม่ซ้ำ (.OrderBy().Take())
+﻿using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI; // ต้องเพิ่มเพื่อใช้ Image Component
+using UnityEngine.UI;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 [System.Serializable]
 public class FoodItem
 {
     public string Name;
-    public int LoveValue;   // อาหารดี Love เป็น +, อาหารแย่ Love เป็น -
-    public int GrownValue;
-    public Sprite FoodSprite; // รูปภาพของอาหาร
+    public int LoveValue = 0;
+    public int GrownValue = 0;
+    public Sprite FoodSprite;
 }
 
 [System.Serializable]
 public class CharacterItem
 {
-    public string Name; // ชื่อตัวละคร
-    public Sprite CharacterSprite; // รูปภาพของตัวละครขั้นนี้
-    public int RequiredGrown; // ค่า Grown ที่ต้องมีเพื่อเปลี่ยนร่าง
+    public string Name;
+    public Sprite CharacterSprite;
+    public int RequiredGrown;
 }
 
 public class Grownscript : MonoBehaviour
 {
     public bool isfinalstage = false;
 
+    [Header("Scene System")]
+    [SerializeField]
+    public string nextSceneName = "SummaryScene";
+
     [Header("Character System")]
     [SerializeField]
-    public List<CharacterItem> CharacterList; // ลิสต์เก็บข้อมูลตัวละครทุกร่าง
+    public List<CharacterItem> CharacterList;
 
     [SerializeField]
-    public Image CharacterDisplayImage; // ที่แสดงรูปตัวละคร
+    public Image CharacterDisplayImage;
 
-    // Index ของตัวละครที่กำลังแสดงผล (เริ่มต้นที่ 0 = ร่างแรก)
-    private int currentCharacterIndex = 0;
+    [Header("First Stage Random Pool")]
+    [SerializeField] public List<Sprite> FirstStageVariants;
+
+    private Sprite selectedFirstStageSprite;
+    private int selectedVariantIndex = 0;
+
+    public static int currentCharacterIndex = 0;
 
     [Header("Stats")]
     [SerializeField]
-    public int Love = 0;                // ค่ารัก (ใช้กำหนดเส้นทางวิวัฒนาการ)
-    public int SumLove = 0;             // รวมค่ารักทั้งหมด (เก็บสถิติ)
+    public int Love = 0;
+    public int SumLove = 0;
 
     [SerializeField]
-    public int Grown = 0;               // ค่าการเจริญเติบโต (ใช้กำหนดเวลาเปลี่ยนร่าง)
-    public int SumGrown = 0;            // รวมค่าการเจริญเติบโต
+    public int Grown = 0;
+    public int SumGrown = 0;
 
     [Header("Timer System")]
-    public float timeremain = 60f;      // เวลาที่เหลือ
+    // *** แก้ไขจุดที่ 1: เพิ่มตัวแปรสำหรับตั้งค่าเวลาเริ่มต้น ***
+    [Tooltip("ใส่เวลาที่ต้องการตรงนี้ (วินาที)")]
+    [SerializeField] public float StartTime = 60f;
+
+    public float timeremain; // ไม่ต้องกำหนดค่าตรงนี้ เดี๋ยวไปรับค่าจาก StartTime เอง
+
     [SerializeField]
-    public TextMeshProUGUI timerText;   // ข้อความแสดงเวลา
+    public TextMeshProUGUI timerText;
     public bool timerRunning = false;
 
     [Header("Food System")]
     [SerializeField]
     public List<FoodItem> AllAvailableFoods;
 
-    // เก็บอาหาร 3 อย่างที่สุ่มมาปัจจุบัน
     private FoodItem[] CurrentRandomFoods = new FoodItem[3];
 
     [SerializeField]
-    public Image[] FoodButtonImages = new Image[3]; // ปุ่มกดอาหาร 3 ปุ่ม
+    public Image[] FoodButtonImages = new Image[3];
+
+    [Header("Effect System")]
+    [SerializeField]
+    private Image targetImage;
+    [SerializeField] private float effectDuration = 1.6f;
+    [SerializeField] private float animationDuration = 0.5f;
+    [SerializeField] private float scaleFactor = 2f;
+    [SerializeField] private float scalePopFactor = 1.2f;
+    [SerializeField] private Color effectColor = Color.black;
+    [SerializeField] private Color finalColor = Color.white;
+
+    private Color originalColor;
+    private Vector3 originalScale;
+    private Vector3 originalanimationscale;
+
+    void Awake()
+    {
+        AkSoundEngine.StopAll();
+
+        AkSoundEngine.LoadBank("UISoundBank", out uint uiBankID);
+        AkSoundEngine.LoadBank("MusicMenuBank", out uint musicbankID);
+        AkSoundEngine.LoadBank("CutscenceSoundBank", out uint scencebankID);
+        AkSoundEngine.LoadBank("AllEatingSoundBank", out uint eatbankID);
+
+        AkSoundEngine.PostEvent("MusicIngame", gameObject);
+    }
 
     void Start()
     {
+        // =========================================================
+        // *** RESET STATS ***
+        // =========================================================
+        currentCharacterIndex = 0;
+        Love = 0;
+        SumLove = 0;
+        Grown = 0;
+        SumGrown = 0;
+
+        // *** แก้ไขจุดที่ 2: ให้เวลารีเซ็ตเท่ากับค่าที่คุณตั้งใน Inspector ***
+        timeremain = StartTime;
+
+        isfinalstage = false;
+
+        PlayerPrefs.DeleteKey("SavedCharacterIndex");
+        PlayerPrefs.DeleteKey("SavedVariantIndex");
+        PlayerPrefs.DeleteKey("SavedLove");
+        PlayerPrefs.DeleteKey("SavedGrown");
+        // =========================================================
+
         timerRunning = true;
 
-        // เริ่มต้นระบบ
+        if (FirstStageVariants != null && FirstStageVariants.Count > 0)
+        {
+            selectedVariantIndex = Random.Range(0, FirstStageVariants.Count);
+            selectedFirstStageSprite = FirstStageVariants[selectedVariantIndex];
+            Debug.Log("Game Started/Reset. Random Variant Selected: " + selectedVariantIndex);
+        }
+
         SetupFoodButtons();
-        UpdateCharacterDisplay(currentCharacterIndex);
 
         if (targetImage == null)
         {
             targetImage = GetComponent<Image>();
         }
 
+        UpdateCharacterDisplay(currentCharacterIndex);
+
         if (targetImage != null)
         {
-            // *** 1. เก็บสีเดิม (สีขาว/สีที่ต้องการให้เป็นสุดท้าย) ***
             originalColor = targetImage.color;
-
-            // *** 2. กำหนดให้รูปเป็นสีดำตั้งแต่เริ่มต้น (ตามที่ผู้ใช้ต้องการ) ***
             targetImage.color = effectColor;
         }
         originalScale = transform.localScale;
+        originalanimationscale = targetImage.transform.localScale;
 
         PlayPopEffect();
+
+        
     }
 
-
-        void Update()
+    void Update()
+    {
+        if (timerRunning)
         {
-            if (timerRunning)
+            if (timeremain > 0)
             {
-                if (timeremain > 0)
-                {
-                    timeremain -= Time.deltaTime;
-                    timerText.text = "" + Mathf.Round(timeremain).ToString() + "";
-                }
-                else
-                {
-                    timeremain = 0;
-                    timerRunning = false;
-                    timerText.text = "0";
-                }
+                timeremain -= Time.deltaTime;
+                timerText.text = Mathf.Round(timeremain).ToString();
             }
-
-        }
-    
-
-    // ฟังก์ชันเมื่อกดปุ่มอาหาร (ผูกกับปุ่มใน Unity)
-    public void OnFoodButtonClick(int buttonIndex)
-    {
-        // ถ้าร่างสุดท้ายแล้ว ไม่ต้องทำอะไร (หรือจะให้กินได้แต่ไม่เปลี่ยนร่างก็ได้)
-        if (isfinalstage) return;
-
-        if (buttonIndex < 0 || buttonIndex >= CurrentRandomFoods.Length)
-        {
-            Debug.LogError("Invalid button index: " + buttonIndex);
-            return;
-        }
-
-        // ดึงข้อมูลอาหารจากปุ่มที่กด
-        FoodItem selectedFood = CurrentRandomFoods[buttonIndex];
-
-        // ให้อาหาร
-        FeedPet(selectedFood.LoveValue, selectedFood.GrownValue);
-
-        // สุ่มอาหารชุดใหม่
-        SetupFoodButtons();
-    }
-
-    public void FeedPet(int loveAmount, int grownAmount)
-    {
-        Love += loveAmount;
-        SumLove += loveAmount;
-        Grown += grownAmount;
-        SumGrown += grownAmount;
-
-        Debug.Log($"Pet Fed: Love={Love}, Grown={Grown}");
-
-        // เช็คว่าโตพอจะเปลี่ยนร่างหรือยัง
-        if (Grown >= CharacterList[currentCharacterIndex].RequiredGrown)
-        {
-            CheckEvolution();
-            
-                PlayPopEffect();
-           
-        }
-    }
-
-    public void SetupFoodButtons()
-    {
-        // ตรวจสอบความพร้อม
-        if (AllAvailableFoods.Count < 3 || FoodButtonImages.Length < 3)
-        {
-            Debug.LogError("Need at least 3 foods and 3 button images!");
-            return;
-        }
-
-        // สุ่มอาหาร 3 อย่างจากลิสต์ทั้งหมด
-        FoodItem[] randomSelection = AllAvailableFoods
-            .OrderBy(x => Random.value) // สุ่มลำดับ
-            .Take(3) // เอามา 3 อัน
-            .ToArray();
-
-        for (int i = 0; i < 3; i++)
-        {
-            CurrentRandomFoods[i] = randomSelection[i];
-
-            if (FoodButtonImages[i] != null)
+            else
             {
-                FoodButtonImages[i].sprite = randomSelection[i].FoodSprite;
+                timeremain = 0;
+                timerRunning = false;
+                timerText.text = "0";
+
+                SaveAndChangeScene();
             }
+        }
+    }
+
+    void SaveAndChangeScene()
+    {
+        Debug.Log("Time's up! Saving data...");
+
+        PlayerPrefs.SetInt("SavedCharacterIndex", currentCharacterIndex);
+        PlayerPrefs.SetInt("SavedVariantIndex", selectedVariantIndex);
+        PlayerPrefs.SetInt("SavedLove", Love);
+        PlayerPrefs.SetInt("SavedGrown", Grown);
+
+        PlayerPrefs.Save();
+
+        Debug.Log($"Saved Character Index: {currentCharacterIndex}, Variant: {selectedVariantIndex}");
+
+        if (!string.IsNullOrEmpty(nextSceneName))
+        {
+            SceneManager.LoadScene(nextSceneName);
+        }
+        else
+        {
+            Debug.LogError("ยังไม่ได้ใส่ชื่อ Scene ต่อไปใน Inspector!");
         }
     }
 
     public void UpdateCharacterDisplay(int index)
     {
-        // ตรวจสอบว่า Index อยู่ในขอบเขต List
         if (index >= 0 && index < CharacterList.Count)
         {
             if (CharacterDisplayImage != null)
             {
-                CharacterDisplayImage.sprite = CharacterList[index].CharacterSprite;
+                if (index == 0)
+                {
+                    if (selectedFirstStageSprite != null)
+                        CharacterDisplayImage.sprite = selectedFirstStageSprite;
+                    else
+                        CharacterDisplayImage.sprite = CharacterList[index].CharacterSprite;
+                }
+                else
+                {
+                    CharacterDisplayImage.sprite = CharacterList[index].CharacterSprite;
+                }
+
                 Debug.Log("Displayed character: " + CharacterList[index].Name);
+                AkSoundEngine.PostEvent("Evolution", gameObject);
+
+                if (index == 8 || index == 9 || index == 10 || index == 11)
+                {
+                    AkSoundEngine.ExecuteActionOnEvent(
+                      "MusicIngame",
+                        AkActionOnEventType.AkActionOnEventType_Stop,
+                      gameObject,
+                      0,
+                        AkCurveInterpolation.AkCurveInterpolation_Linear
+                      );
+                    AkSoundEngine.PostEvent("BadEnding", gameObject);
+                }
             }
+            currentCharacterIndex = index;
+            PlayCharacterVoice(currentCharacterIndex);
         }
         else
         {
@@ -192,68 +239,68 @@ public class Grownscript : MonoBehaviour
         }
     }
 
+    public void PlayCharacterVoice(int charIndex)
+    {
+        string newEventName = "Char_Voice_" + charIndex.ToString();
+        AkSoundEngine.PostEvent(newEventName, gameObject);
+    }
+    public void OnFoodButton1Click(int buttonIndex) { HandleFoodClick(buttonIndex); }
+    public void OnFoodButton2Click(int buttonIndex) { HandleFoodClick(buttonIndex); }
+    public void OnFoodButton3Click(int buttonIndex) { HandleFoodClick(buttonIndex); }
+
+    void HandleFoodClick(int buttonIndex)
+    {
+        PlayScalePop();
+        PlayCharacterVoice(currentCharacterIndex);
+        if (isfinalstage) return;
+        if (buttonIndex < 0 || buttonIndex >= CurrentRandomFoods.Length) return;
+        FoodItem selectedFood = CurrentRandomFoods[buttonIndex];
+        FeedPet(selectedFood.LoveValue, selectedFood.GrownValue, selectedFood.Name);
+        SetupFoodButtons();
+    }
+
+    public void FeedPet(int loveAmount, int grownAmount, string currentFoodName)
+    {
+        Love += loveAmount;
+        SumLove += loveAmount;
+        Grown += grownAmount;
+        SumGrown += grownAmount;
+        if (Grown >= CharacterList[currentCharacterIndex].RequiredGrown)
+        {
+            CheckEvolution();
+            PlayPopEffect();
+        }
+    }
+
+    public void SetupFoodButtons()
+    {
+        if (AllAvailableFoods.Count < 3 || FoodButtonImages.Length < 3) return;
+        FoodItem[] randomSelection = AllAvailableFoods.OrderBy(x => Random.value).Take(3).ToArray();
+        for (int i = 0; i < 3; i++)
+        {
+            CurrentRandomFoods[i] = randomSelection[i];
+            if (FoodButtonImages[i] != null) FoodButtonImages[i].sprite = randomSelection[i].FoodSprite;
+        }
+    }
+
     private void ResetStats()
     {
         Love = 0;
         Grown = 0;
-        Debug.Log("Stats Reset for next evolution stage.");
-
     }
 
     public void CheckEvolution()
     {
         int nextIndex = -1;
-
         switch (currentCharacterIndex)
         {
-            // =========================================================
-            // RAGE 1 (Start)
-            // =========================================================
-            case 0:
-                if (Love >= 0) nextIndex = 2; // ไปสายดี
-                else nextIndex = 1;           // ไปสายร้าย
-                
-                break;
-
-            // =========================================================
-            // RAGE 2 (Evolution 1)
-            // =========================================================
-            case 1: // มาจากสายร้าย
-                if (Love >= 0) nextIndex = 4; // กลับใจ
-                else nextIndex = 3;           // ร้ายต่อ
-                break;
-
-            case 2: // มาจากสายดี
-                if (Love >= 0) nextIndex = 6; // ดีต่อ
-                else nextIndex = 5;           // เริ่มเสีย
-                break;
-
-            // =========================================================
-            // RAGE 3 (Evolution 2) -> ตอนนี้จะวิวัฒนาการต่อได้แล้ว
-            // =========================================================
-            case 3: // (ร้าย->ดี)
-                if (Love >= 0) nextIndex = 8;  // (ร้าย->ดี)->ดี
-                else nextIndex = 7;            // (ร้าย->ดี)->ร้าย
-                break;
-
-            case 4: // (ร้าย->ร้าย)
-                if (Love >= 0) nextIndex = 10;  // (ร้าย->ร้าย)->ดี
-                else nextIndex = 9;           // (ร้าย->ร้าย)->ร้าย
-                break;
-
-            case 5: // (ดี->ร้าย)
-                if (Love >= 0) nextIndex = 12; // (ดี->ร้าย)->ดี
-                else nextIndex = 11;           // (ดี->ร้าย)->ร้าย
-                break;
-
-            case 6: // (ดี->ดี)
-                if (Love >= 0) nextIndex = 14; // (ดี->ดี)->ดี
-                else nextIndex = 13;           // (ดี->ดี)->ร้าย
-                break;
-
-            // =========================================================
-            // RAGE 4 (Final Stage) -> ร่างสุดท้ายจริงๆ อยู่ตรงนี้
-            // =========================================================
+            case 0: nextIndex = (Love >= 0) ? 2 : 1; break;
+            case 1: nextIndex = (Love >= 0) ? 4 : 3; break;
+            case 2: nextIndex = (Love >= 0) ? 6 : 5; break;
+            case 3: nextIndex = (Love >= 0) ? 8 : 7; break;
+            case 4: nextIndex = (Love >= 0) ? 10 : 9; break;
+            case 5: nextIndex = (Love >= 0) ? 12 : 11; break;
+            case 6: nextIndex = (Love >= 0) ? 14 : 13; break;
             case 7:
             case 8:
             case 9:
@@ -263,11 +310,6 @@ public class Grownscript : MonoBehaviour
             case 13:
             case 14:
                 isfinalstage = true;
-                Debug.Log("Max Evolution Reached (Stage 4)!");
-                break;
-
-            default:
-                Debug.LogWarning("Index นี้ไม่อยู่ในเงื่อนไขการวิวัฒนาการ");
                 break;
         }
 
@@ -275,65 +317,53 @@ public class Grownscript : MonoBehaviour
         {
             currentCharacterIndex = nextIndex;
             UpdateCharacterDisplay(currentCharacterIndex);
-            ResetStats(); 
+            ResetStats();
         }
     }
 
-    [SerializeField]
-    private Image targetImage; // ลาก Image Component มาใส่ใน Inspector
-
-    // การตั้งค่า Effect
-    [SerializeField] private float effectDuration = 1.6f; // ระยะเวลาทั้งหมด (เร็วๆ)
-    [SerializeField] private float scaleFactor = 2f;    // ขนาดที่ใหญ่ขึ้น (200%)
-    [SerializeField] private Color effectColor = Color.black; // สีเริ่มต้น (สีดำ)
-    [SerializeField] private Color finalColor = Color.white; // สีสุดท้ายที่ต้องการให้เฟดไป (สีขาว)
-
-    private Color originalColor;
-    private Vector3 originalScale;
     public void PlayPopEffect()
     {
-        if (targetImage == null)
-        {
-            Debug.LogError("Target Image is not set!");
-            return;
-        }
-
+        if (targetImage == null) return;
         StopAllCoroutines();
-        // ไม่ต้องเปลี่ยนสีเป็นดำอีก เพราะ Start() ตั้งค่าไว้แล้ว
         StartCoroutine(PopEffectRoutine());
     }
 
     private IEnumerator PopEffectRoutine()
     {
         float timer = 0f;
-
-        // วนลูปไปตลอดระยะเวลา Effect
         while (timer < effectDuration)
         {
             timer += Time.deltaTime;
-            // t คือ Progress รวม 0 ถึง 1 ตลอด effectDuration
             float t = timer / effectDuration;
-
-            // ==========================================================
-            // 1. Color Fade: เฟดจาก effectColor (ดำ) ไป originalColor (ขาว/สีเดิม)
-            // ==========================================================
-            // Color.Lerp จะเปลี่ยนสีไปเรื่อยๆ ตั้งแต่ t=0 จนถึง t=1
             targetImage.color = Color.Lerp(effectColor, originalColor, t);
-
-            // ==========================================================
-            // 2. Scale Pop: ขยายและหดกลับในเวลาเดียวกัน
-            // ==========================================================
-            // Mathf.PingPong(t * 2f, 1f) จะสร้างค่า 0 -> 1 -> 0 ตลอดระยะเวลา t=0 ถึง t=1
             float scaleT = Mathf.PingPong(t * 2.0f, 1.0f);
-
-            // Scale: จากขนาดเดิม (t=0) ไปขนาดใหญ่สุด (t=0.5) แล้วกลับมาขนาดเดิม (t=1)
             transform.localScale = Vector3.Lerp(originalScale, originalScale * scaleFactor, scaleT);
-
             yield return null;
         }
-
-        // 3. ตั้งค่าสุดท้ายให้แม่นยำ
         targetImage.color = originalColor;
         transform.localScale = originalScale;
+    }
+
+    public void PlayScalePop()
+    {
+        StopAllCoroutines();
+        StartCoroutine(ScalePopRoutine(animationDuration, scalePopFactor));
+        AkSoundEngine.PostEvent("UISound", gameObject);
+    }
+
+    private IEnumerator ScalePopRoutine(float duration, float targetScaleFactor)
+    {
+        Vector3 startScale = originalanimationscale;
+        Vector3 peakScale = originalanimationscale * targetScaleFactor;
+        float timer = 0f;
+        while (timer < duration)
+        {
+            timer += Time.deltaTime;
+            float progress = timer / duration;
+            float pingPongValue = Mathf.PingPong(progress * 2.0f, 1.0f);
+            targetImage.transform.localScale = Vector3.Lerp(startScale, peakScale, pingPongValue);
+            yield return null;
+        }
+        targetImage.transform.localScale = originalanimationscale;
     }
 }

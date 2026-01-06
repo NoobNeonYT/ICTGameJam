@@ -256,58 +256,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 301902519}
   m_CullTransparentMesh: 1
---- !u!1 &508746729
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 508746731}
-  - component: {fileID: 508746732}
-  m_Layer: 0
-  m_Name: Referee
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &508746731
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 508746729}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1077.1992, y: 473.74973, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &508746732
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 508746729}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d4d226a528ac0d44b78100b6f3597ed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UiManager
-  menuCanvas: {fileID: 0}
-  inGameCanvas: {fileID: 1557638703}
-  gameSceneName: GameScene
-  audioMixer: {fileID: 0}
-  volumeSlider: {fileID: 0}
-  volumeParameter: MasterVolume
-  volumePanel: {fileID: 0}
-  volumeButton: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -590,7 +538,7 @@ RectTransform:
   m_GameObject: {fileID: 625580886}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1052410417}
@@ -598,7 +546,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -117, y: 0.0000038147}
+  m_AnchoredPosition: {x: 381, y: 343}
   m_SizeDelta: {x: 107.8452, y: 103.43}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &625580888
@@ -620,12 +568,12 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 2
+  m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 1, g: 0.8431373, b: 0, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -647,7 +595,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1026526827}
         m_TargetAssemblyTypeName: Grownscript, Assembly-CSharp
-        m_MethodName: OnFoodButtonClick
+        m_MethodName: OnFoodButton1Click
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -716,6 +664,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 741929542}
+  - component: {fileID: 741929543}
   m_Layer: 0
   m_Name: Uianimationmanager
   m_TagString: Untagged
@@ -738,6 +687,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &741929543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 741929540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e783b752cbb966419de1be1a7ea8714, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Uianimation
+  imageGroups: []
 --- !u!1 &771260027
 GameObject:
   m_ObjectHideFlags: 0
@@ -749,6 +711,7 @@ GameObject:
   - component: {fileID: 771260030}
   - component: {fileID: 771260029}
   - component: {fileID: 771260028}
+  - component: {fileID: 771260031}
   m_Layer: 5
   m_Name: Pet_Character_display
   m_TagString: Untagged
@@ -776,7 +739,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3c5ab40a083be9d40bf726c3f960577e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4ede492952081a54cb5930c168ae359b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -803,16 +766,29 @@ RectTransform:
   m_GameObject: {fileID: 771260027}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 9.917012, y: 9.917012, z: 9.917012}
+  m_LocalScale: {x: 5.1884613, y: 5.1884613, z: 5.1884613}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1557638707}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 17, y: 17}
+  m_AnchoredPosition: {x: -109, y: -21}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &771260031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771260027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e783b752cbb966419de1be1a7ea8714, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Uianimation
+  imageGroups: []
 --- !u!1 &793255550
 GameObject:
   m_ObjectHideFlags: 0
@@ -848,7 +824,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1920, y: 1080}
+  m_SizeDelta: {x: 960, y: 540}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &793255552
 MonoBehaviour:
@@ -912,14 +888,14 @@ RectTransform:
   m_GameObject: {fileID: 921930778}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.3932, y: 2.3932, z: 2.3932}
+  m_LocalScale: {x: 1.3420448, y: 1.3420448, z: 1.3420448}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2143458396}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1014, y: 418}
+  m_AnchoredPosition: {x: 459, y: 204}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &921930780
@@ -1067,104 +1043,148 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grownscript
   isfinalstage: 0
+  nextSceneName: Endingscene
   CharacterList:
   - Name: 
-    CharacterSprite: {fileID: 21300000, guid: 3c5ab40a083be9d40bf726c3f960577e, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 4ede492952081a54cb5930c168ae359b, type: 3}
     RequiredGrown: 10
   - Name: 
-    CharacterSprite: {fileID: 3558507009246751098, guid: 70a92d40ad2b0874ea2c73320341c5a2, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 6988e82bbc32b92409c8eab5661ad080, type: 3}
     RequiredGrown: 20
   - Name: 
-    CharacterSprite: {fileID: 2136009232375730708, guid: ec9681db479208c4f94d3bb57e9275a7, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 0da73d048fd88574f89f9892659f4e59, type: 3}
     RequiredGrown: 20
   - Name: 
-    CharacterSprite: {fileID: -8417540969569894018, guid: 08001af242da1084388c9989d42cd31f, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: edac024474642b44a9aa59259e5265a1, type: 3}
     RequiredGrown: 40
   - Name: 
-    CharacterSprite: {fileID: 7240553006616661649, guid: 5cd54071cf3ea72489e247b48d3e9ce6, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 6548cc9c8c6d6e74884d586fbc29116b, type: 3}
     RequiredGrown: 40
   - Name: 
-    CharacterSprite: {fileID: -5082116869651992034, guid: f5a375e57b6a41c41939d2028180d0b3, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: e463619e1a5920e49a15892e0b5a1045, type: 3}
     RequiredGrown: 40
   - Name: 
-    CharacterSprite: {fileID: -8068897404171548390, guid: a142d2252a454884089624a4ff757cc0, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 2bd8d0e8c69a8e64ba43c5a317f41a50, type: 3}
     RequiredGrown: 40
   - Name: 
-    CharacterSprite: {fileID: 8061414403203186373, guid: 82967cab4245bd14b9afd14a8517542d, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 2fdf57475f326084e9a53b0ff7f64e58, type: 3}
     RequiredGrown: 80
   - Name: 
-    CharacterSprite: {fileID: -7170428692201190875, guid: 5d21d3ed8a6e01546b22c3c9dfe310de, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: ba3319ad85b2437489a06bdbf7d61fc5, type: 3}
     RequiredGrown: 80
   - Name: 
-    CharacterSprite: {fileID: 8105323379734740821, guid: 3d6635e542b092a488c82390516f2e6d, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 8744ed5082bb4834ea79a64c298ad1e6, type: 3}
     RequiredGrown: 80
   - Name: 
-    CharacterSprite: {fileID: 2113941045486415927, guid: 0c2bf8b91d0218b428bf0ad93c7c166b, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: dab8f6b2fe19369448e1568f52e78558, type: 3}
     RequiredGrown: 80
   - Name: 
-    CharacterSprite: {fileID: -4734095297864799994, guid: 09e0402305ddd2f4abb90a8898fb4bab, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: d9583c1fc49ace84f9d23aedb5e8ee7a, type: 3}
     RequiredGrown: 80
   - Name: 
-    CharacterSprite: {fileID: 3271094098745440903, guid: 07b3ce43c6360474a95fce0c7d780994, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 17da0db17b6d61949af3e31744a431fb, type: 3}
     RequiredGrown: 80
   - Name: 
-    CharacterSprite: {fileID: -1371878805610360205, guid: 1cc503e1a4bfe994fb646ae5be99c72a, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 4c6e387aa0be01448b71acc2f9cece83, type: 3}
     RequiredGrown: 80
   - Name: 
-    CharacterSprite: {fileID: -436489463961371351, guid: 347f300f901d65d49bd77fa18a76bb15, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 448bd9730ff0b6d4f9fee711e83ae3c8, type: 3}
     RequiredGrown: 80
   CharacterDisplayImage: {fileID: 771260028}
+  FirstStageVariants:
+  - {fileID: 21300000, guid: 4ede492952081a54cb5930c168ae359b, type: 3}
+  - {fileID: 21300000, guid: 4bf24c577e2e9fe45bd48fb2024e5aa2, type: 3}
+  - {fileID: 21300000, guid: 03bdd3d8e38856d46b57aa072d5a66aa, type: 3}
   Love: 0
   SumLove: 0
   Grown: 0
   SumGrown: 0
-  timeremain: 60
+  StartTime: 35
+  timeremain: 4
   timerText: {fileID: 921930780}
   timerRunning: 0
   AllAvailableFoods:
-  - Name: steak
+  - Name: watermelon
     LoveValue: 2
     GrownValue: 2
-    FoodSprite: {fileID: 4941998722648637955, guid: 6098191fa94d35a49ac0e00d0c785cc4, type: 3}
-  - Name: bug
-    LoveValue: -5
+    FoodSprite: {fileID: -6685673640782889408, guid: 2f83964bd7385f34393d7f540152644a, type: 3}
+  - Name: meat
+    LoveValue: 3
+    GrownValue: 2
+    FoodSprite: {fileID: 2343426861448146176, guid: 7571cbcea550a6d4eaaf82b551e2b6b3, type: 3}
+  - Name: rat
+    LoveValue: -3
+    GrownValue: 2
+    FoodSprite: {fileID: 2981699071720173372, guid: 468c64782e9718349a9af84019bfc21b, type: 3}
+  - Name: pancake
+    LoveValue: 2
     GrownValue: 1
-    FoodSprite: {fileID: -8340546935106921150, guid: b05d754f450dea24c8708c8a30ef392b, type: 3}
+    FoodSprite: {fileID: 8230478071672653583, guid: 3769bd50b0d05724e89d5e37e031cff2, type: 3}
+  - Name: poop
+    LoveValue: -3
+    GrownValue: 1
+    FoodSprite: {fileID: -2941620665475676723, guid: eb9f3b6e11403e1488d4616b82017444, type: 3}
+  - Name: icecreaam
+    LoveValue: 1
+    GrownValue: 1
+    FoodSprite: {fileID: 1120362639445743916, guid: 085d14be57f92944bb68c1fb2c735cda, type: 3}
+  - Name: bug
+    LoveValue: -2
+    GrownValue: 2
+    FoodSprite: {fileID: 6796656825888281025, guid: a126e09034493724284b9b852e210e9a, type: 3}
+  - Name: steak
+    LoveValue: 3
+    GrownValue: 2
+    FoodSprite: {fileID: 7150393733787059276, guid: 9323ab9696400da40bcb4d7d2d076ea3, type: 3}
+  - Name: fishbone
+    LoveValue: -2
+    GrownValue: 1
+    FoodSprite: {fileID: -4679344462880229567, guid: b4ea3a0dc4c898240898e90e7f6641c0, type: 3}
+  - Name: fruit
+    LoveValue: -1
+    GrownValue: 1
+    FoodSprite: {fileID: -3341314579871251669, guid: aede1ba4d7e2d5949a7c8429b430c379, type: 3}
+  - Name: chocolate
+    LoveValue: 2
+    GrownValue: 1
+    FoodSprite: {fileID: -7671853098862355828, guid: 226c7e56a1262a44091634dea0081da7, type: 3}
+  - Name: pudding
+    LoveValue: 2
+    GrownValue: 1
+    FoodSprite: {fileID: 7992605771214575141, guid: c54c3ebec8bd0b34a93113f292797454, type: 3}
   - Name: cake
     LoveValue: 3
     GrownValue: 2
-    FoodSprite: {fileID: 1090376217813512402, guid: aed020a27486e834199043f1cb808fca, type: 3}
-  - Name: fish
-    LoveValue: -4
-    GrownValue: 1
-    FoodSprite: {fileID: -2006298336991220807, guid: 15678343b2dca87439d2f2df17a3ccbb, type: 3}
-  - Name: pancake
-    LoveValue: 1
-    GrownValue: 2
-    FoodSprite: {fileID: 8166355864642938, guid: 81425b96d358d5548a71f6754e119c43, type: 3}
-  - Name: fruit
-    LoveValue: 1
-    GrownValue: 1
-    FoodSprite: {fileID: 9025503422985764318, guid: a54da7f2db6112c4a903fb890a80845a, type: 3}
-  - Name: pudding
-    LoveValue: 1
-    GrownValue: 2
-    FoodSprite: {fileID: -3566016025468952127, guid: c899c600d54dd0f44811d16d02425480, type: 3}
+    FoodSprite: {fileID: -4577942512120550205, guid: ef2dc3289e7bc5142b005b2c5beb1010, type: 3}
   - Name: salad
-    LoveValue: -2
+    LoveValue: -3
     GrownValue: 1
-    FoodSprite: {fileID: -177032605065898780, guid: 5f3d333b353ef3648887f6de74e4489c, type: 3}
+    FoodSprite: {fileID: -5343909469917258292, guid: b6cbce331ab1a154d8b7b6f8f1bf50d6, type: 3}
+  - Name: chicken
+    LoveValue: 3
+    GrownValue: 2
+    FoodSprite: {fileID: -6689015890456219937, guid: 6f64470d9d8fccc4081eedd50a03916d, type: 3}
   - Name: salmon
     LoveValue: 3
     GrownValue: 1
-    FoodSprite: {fileID: 5803354974798969303, guid: cd09c2a615bd19c46946823bc8a698f5, type: 3}
+    FoodSprite: {fileID: -6491209959015782822, guid: 0869a07aff44da54c96bf2d7b62e8a00, type: 3}
+  - Name: burger
+    LoveValue: 2
+    GrownValue: 1
+    FoodSprite: {fileID: -7874307153793175862, guid: d011e082664ae8541aea2f89ef6068d7, type: 3}
+  - Name: snake
+    LoveValue: -4
+    GrownValue: 2
+    FoodSprite: {fileID: 6488545241393881865, guid: af8cf110b1fa3c84f82b6048020d31b8, type: 3}
   FoodButtonImages:
   - {fileID: 625580889}
   - {fileID: 1891223668}
   - {fileID: 1226464858}
   targetImage: {fileID: 771260028}
-  effectDuration: 2
-  scaleFactor: 3
+  effectDuration: 0.1
+  animationDuration: 0.1
+  scaleFactor: 1
+  scalePopFactor: 1.2
   effectColor: {r: 0, g: 0, b: 0, a: 1}
   finalColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1052410416
@@ -1331,7 +1351,7 @@ RectTransform:
   m_GameObject: {fileID: 1099314778}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.2589, y: 2.2589, z: 2.2589}
+  m_LocalScale: {x: 0.75754464, y: 0.75754464, z: 0.75754464}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 625580887}
@@ -1341,7 +1361,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 15, y: -336}
+  m_AnchoredPosition: {x: 15, y: -175}
   m_SizeDelta: {x: -1321.9929, y: -903.1438}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1099314780
@@ -1410,7 +1430,7 @@ RectTransform:
   m_GameObject: {fileID: 1226464855}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1430483424}
@@ -1418,7 +1438,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 117, y: 0.0000038147}
+  m_AnchoredPosition: {x: 383, y: 92}
   m_SizeDelta: {x: 107.8452, y: 103.43}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1226464857
@@ -1444,8 +1464,8 @@ MonoBehaviour:
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 1, g: 0.8431373, b: 0, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -1467,12 +1487,12 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1026526827}
         m_TargetAssemblyTypeName: Grownscript, Assembly-CSharp
-        m_MethodName: OnFoodButtonClick
+        m_MethodName: OnFoodButton3Click
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: Tap
           m_BoolArgument: 0
@@ -1932,7 +1952,7 @@ RectTransform:
   m_GameObject: {fileID: 1891223665}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 301902520}
@@ -1940,7 +1960,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -0.000011444}
+  m_AnchoredPosition: {x: 384, y: 217}
   m_SizeDelta: {x: 107.8452, y: 103.43}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1891223667
@@ -1966,8 +1986,8 @@ MonoBehaviour:
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 1, g: 0.8431373, b: 0, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -1989,12 +2009,12 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1026526827}
         m_TargetAssemblyTypeName: Grownscript, Assembly-CSharp
-        m_MethodName: OnFoodButtonClick
+        m_MethodName: OnFoodButton2Click
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -2136,5 +2156,4 @@ SceneRoots:
   - {fileID: 741929542}
   - {fileID: 1557638707}
   - {fileID: 1588642197}
-  - {fileID: 508746731}
   - {fileID: 1551765678}
