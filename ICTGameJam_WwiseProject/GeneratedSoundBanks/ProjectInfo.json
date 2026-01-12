@@ -12,7 +12,7 @@
     "GUID": "{D1CE817F-B98C-48F0-8AD0-8FF22FF57B50}",
     "BasePlatform": "Mac",
     "BasePlatformGUID": "{9C6217D5-DD11-4795-87C1-6CE02853C540}",
-    "Path": "../../Assets/StreamingAssets/Audio/GeneratedSoundBanks/Mac"
+    "Path": "Mac"
    },
    {
     "Name": "Web",
@@ -38,6 +38,6 @@
     "UseAsStandIn": "true"
    }
   ],
-  "FileHash": "{9D593E5D-0DB1-3F05-134C-688BCE9EDA59}"
+  "FileHash": "{D6272AA9-5F31-C6E8-FF44-F015CF19CAE4}"
  }
 }
